@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.9] - 2026-12-03
+
+### Security
+
+- Bumped `rimraf` (dev) `6.1.3` → `6.1.4`, pulling in `glob` (dev, transitive) `13.0.6` → `14.0.7` — fixes `ignore` patterns lacking the `braceExpandMax` limit applied to `pattern` (GHSA-qxr8-q827-836c)
+- Bumped `cross-spawn` (dev, transitive via eslint) `7.0.6` → `7.1.2` — fixes command injection on Windows when spawning batch files (GHSA-ghv9-86vm-4v8m)
+- Bumped `minimatch` (dev, transitive via eslint/typescript-eslint/glob) `10.2.5` → `11.0.10` — fixes a globparts amplification denial of service (GHSA-g3hv-75wg-m249) and `minimatch.escape()` output not matching the literal input (GHSA-c859-jr93-m5j4)
+- Bumped `eslint` (dev) `10.6.0` → `10.16.0` and `typescript-eslint` (dev) `8.62.1` → `8.74.0` to pick up the patched `minimatch`
+
+### Changed
+
+- Disabled `@typescript-eslint/no-unsafe-class-instance-assignment` for `test/**` in the ESLint config — the rule is new in `typescript-eslint` 8.74 and flags our plain-object `Logger` mocks
+
 ## [1.1.8] - 2026-10-26
 
 ### Security

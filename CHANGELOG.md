@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Node.js 26 support (`engines` now `^22 || ^24 || ^26`; added to CI and release matrices)
+
+### Notes
+
+- Node.js 22 reaches EOL in April 2027 and is planned to be dropped in a release after that date
+
 ## [1.1.9] - 2026-12-03
 
 ### Security

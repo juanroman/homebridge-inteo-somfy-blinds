@@ -170,7 +170,7 @@ This plugin is designed for a specific hardware combination that is **not suppor
 
 ## Requirements
 
-- Node.js 22+ or 24+
+- Node.js 22, 24, or 26 (22 reaches EOL in April 2027 and will be dropped then)
 - Homebridge 1.8.0+ or 2.0.0+
 - Inteo/Somfy hub on the same local network as Homebridge
 - Scenes configured in the Inteo app

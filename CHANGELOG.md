@@ -5,11 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.11] - 2026-12-21
+## [1.1.12] - 2026-12-21
 
 ### Changed
 
 - Bumped `vite` (dev) `8.3.5` → `8.4.4`
+- Made the `seqNum wraps from 255 to 0` test deterministic: it sent 257 real UDP round-trips with a single attempt and could time out on slow CI runners. Added an `initialSeqNum` client option (test override, defaults to 0) so the test starts at 255
+
+### Notes
+
+- v1.1.11 was tagged but never published (CI flake in the test above); its changes are included here
 
 ## [1.1.10] - 2026-12-12
 

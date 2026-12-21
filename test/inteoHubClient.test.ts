@@ -175,12 +175,17 @@ describe('InteoHubClient — socket behavior', () => {
   let mockPort: number;
   let log: ReturnType<typeof createMockLogger>;
 
-  function makeClient(retryAttempts = 3, commandTimeout = 2000): InteoHubClient {
+  function makeClient(
+    retryAttempts = 3,
+    commandTimeout = 2000,
+    initialSeqNum?: number,
+  ): InteoHubClient {
     return new InteoHubClient(HUB_MAC, retryAttempts, commandTimeout, log, {
       destination: '127.0.0.1',
       port: mockPort,
       bindPort: 0,
       localAddresses: FAKE_LOCAL_ADDRESSES,
+      initialSeqNum,
     });
   }
 
@@ -242,17 +247,14 @@ describe('InteoHubClient — socket behavior', () => {
   });
 
   it('seqNum wraps from 255 to 0', async () => {
-    const client = makeClient(1, 500);
+    // Start at 255 instead of sending 256 real packets — keeps the test fast and timing-independent
+    const client = makeClient(3, 2000, 255);
 
-    const TOTAL = 257;
-    for (let i = 0; i < TOTAL; i++) {
-      await client.executeScene(0);
-    }
+    await client.executeScene(0);
+    await client.executeScene(0);
 
-    const seqAt255 = mockHub.recordedPackets[255]?.[16] ?? -1;
-    const seqAt256 = mockHub.recordedPackets[256]?.[16] ?? -1;
-    expect(seqAt255).toBe(255);
-    expect(seqAt256).toBe(0);
+    expect(mockHub.recordedPackets[0]?.[16]).toBe(255);
+    expect(mockHub.recordedPackets[1]?.[16]).toBe(0);
   });
 
   it('retries when hub sends a NACK then resolves on ACK', async () => {

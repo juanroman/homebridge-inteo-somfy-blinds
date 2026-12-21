@@ -76,6 +76,8 @@ export interface InteoHubClientOptions {
   bindPort?: number;
   /** Override local address set — for testing (avoids filtering loopback responses). */
   localAddresses?: Set<string>;
+  /** Override the starting seqNum — for testing wrap-around without sending 256 packets. */
+  initialSeqNum?: number;
 }
 
 /**
@@ -108,6 +110,7 @@ export class InteoHubClient implements IInteoHubClient {
     this.port = options?.port ?? 9325;
     this.bindPort = options?.bindPort ?? this.port;
     this.localAddresses = options?.localAddresses ?? getLocalAddresses();
+    this.seqNum = (options?.initialSeqNum ?? 0) & 0xff;
   }
 
   async executeScene(sceneId: number): Promise<void> {
